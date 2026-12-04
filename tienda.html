@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tienda Oficial | Henry Wheels</title>
+<link rel="icon" href="logo.jpeg">
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Arial,sans-serif;background:#0b0e14;color:#fff;overflow-x:hidden;background-image:linear-gradient(rgba(9,11,16,.86),rgba(9,11,16,.93)),url('fondo-garaje.jpeg'),url('fondo-garaje.jpg');background-size:cover;background-position:center;background-attachment:scroll}
+a{text-decoration:none;cursor:pointer}
+.rain{position:fixed;inset:0;pointer-events:none;z-index:99;overflow:hidden}
+.flag{position:absolute;top:-40px;font-size:18px;opacity:.45;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(105vh) rotate(360deg)}}
+.top{background:rgba(9,11,16,.96);border-bottom:3px solid #18dcff;padding:10px 14px;position:sticky;top:0;z-index:50}
+.chk{height:8px;background:repeating-linear-gradient(90deg,#18dcff 0 12px,#111 12px 24px);border-bottom:2px solid #ff7700}
+.w{max-width:1140px;margin:auto}
+.fl{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+.logo{display:flex;align-items:center;gap:8px;font-weight:900;font-size:15px;color:#fff}
+.logo img{width:38px;height:38px;border-radius:50%;border:2px solid #18dcff;object-fit:cover;flex-shrink:0}
+.logo span{color:#18dcff}
+.nav{display:flex;flex-wrap:wrap;gap:6px}
+.back{background:#1c2230;color:#18dcff;border:1.5px solid #18dcff;padding:6px 12px;border-radius:8px;font-size:11px;font-weight:800;display:inline-block;text-transform:uppercase}
+.ban{padding:36px 14px;text-align:center;border-bottom:2px dashed #18dcff;background:rgba(11,14,20,.65)}
+.pill{display:inline-block;background:#0b2530;border:1px solid #18dcff;color:#18dcff;font-size:11px;font-weight:800;padding:4px 12px;border-radius:99px;margin-bottom:10px}
+h1{font-size:25px;margin:0 0 8px;text-transform:uppercase;line-height:1.2}
+h1 span{color:#ffd000}
+.sec{padding:30px 14px 65px}
+.shop-box{background:rgba(16,20,32,.95);border:2px solid #ffd000;border-radius:16px;padding:18px;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;align-items:center;margin-bottom:24px;box-shadow:0 0 24px rgba(255,208,0,.15)}
+.shop-img{width:100%;border-radius:12px;border:2px solid #ff7700;display:block;object-fit:cover;max-height:330px}
+.tag{display:inline-block;background:#29220a;border:1px solid #ffd000;color:#ffd000;font-size:11px;font-weight:800;padding:4px 10px;border-radius:99px;margin-bottom:8px}
+.gr{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.cd{background:rgba(22,27,41,.95);border:1px solid #2e374d;border-top:4px solid #18dcff;border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.im{height:165px;background:#1b2130;display:flex;align-items:center;justify-content:center;position:relative;color:#cbd5e1;font-size:12px;padding:28px 12px 12px;text-align:center}
+.im img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.bg{position:absolute;top:8px;left:8px;background:#090b10;border:1px solid #18dcff;color:#18dcff;font-size:10px;font-weight:700;padding:3px 7px;border-radius:4px;z-index:2}
+.cb{padding:14px;flex:1;display:flex;flex-direction:column}
+.cb h3{margin:0 0 6px;font-size:16px}
+.cb p{margin:0 0 12px;color:#d5dce8;font-size:13px}
+.cf{margin-top:auto;padding-top:10px;border-top:1px solid #2e374d;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.pr{font-size:17px;font-weight:800;color:#ffd000}
+.btn{display:inline-block;padding:10px 14px;border-radius:8px;font-weight:800;font-size:12px;text-transform:uppercase;margin:4px 2px}
+.bg-wa{background:#25d366;color:#081c0f}
+.br{background:#ff2e3e;color:#fff}
+footer{background:#090b10;text-align:center;padding:18px 14px 70px;color:#cbd5e1;font-size:12px}
+.wa{position:fixed;right:12px;bottom:12px;background:#25d366;color:#081c0f;font-weight:800;padding:10px 15px;border-radius:99px;font-size:12px;z-index:100;box-shadow:0 4px 14px rgba(0,0,0,.4)}
+@media(min-width:768px){body{background-attachment:fixed}.logo{font-size:17px}.logo img{width:46px;height:46px}h1{font-size:29px}}
+</style>
+</head>
+<body>
+<div class="rain" id="rain"></div>
+<header class="top">
+  <div class="w fl">
+    <a href="index.html" class="logo"><img src="logo.jpeg" alt="HW Logo" onerror="cargarImg(this,'logo')"><span>TIENDA</span> • HENRY WHEELS</a>
+    <div class="nav">
+      <a href="catalogo-especiales.html" class="back" style="border-color:#ffd000;color:#ffd000">🏆 Special Edition</a>
+      <a href="index.html" class="back">← Inicio</a>
+    </div>
+  </div>
+</header>
+<div class="chk"></div>
+
+<section class="ban">
+  <span class="pill">🛍️ MERCH OFICIAL • ARTÍCULOS PERSONALIZADOS 🏁</span>
+  <h1>Tienda <span>Henry Wheels</span></h1>
+  <p style="color:#e2e8f0;max-width:600px;margin:auto;font-size:14px">Tazas personalizadas, accesorios para coleccionistas y productos exclusivos de <strong>Rápido y Furioso</strong>.</p>
+</section>
+
+<main class="w sec">
+  <div class="shop-box">
+    <div>
+      <img src="tazas.jpeg" alt="Tazas Rápido y Furioso Henry Wheels" class="shop-img" onerror="cargarImg(this,'tazas')">
+    </div>
+    <div>
+      <span class="tag">☕ PRODUCTO ESTRELLA</span>
+      <h2 style="font-size:21px;margin:4px 0 10px;text-transform:uppercase">Tazas Personalizadas <span style="color:#ffd000">Rápido y Furioso &amp; Henry Wheels</span></h2>
+      <p style="color:#e2e8f0;font-size:14px;line-height:1.5;margin:0 0 14px">Tazas de cerámica de alta calidad con impresión full color: diseño <strong>Henry Wheels / Rápido y Furioso</strong> y edición <strong>#1 Years of Fast &amp; Furious</strong>. Ideales para tu vitrina, escritorio o regalo.</p>
+      <div style="font-size:19px;font-weight:900;color:#ffd000;margin-bottom:14px">Consulta precio / Personalización</div>
+      <a onclick="irWA(1,'Hola, me interesan las tazas de Rápido y Furioso / Henry Wheels')" class="btn bg-wa">📱 Pedir al 55 4736 1729</a>
+      <a onclick="irWA(2,'Hola, me interesan las tazas de Rápido y Furioso / Henry Wheels')" class="btn br">📱 Pedir al 56 6285 4502</a>
+    </div>
+  </div>
+
+  <div class="gr">
+    <div class="cd">
+      <div class="im"><span class="bg">DISEÑO 1</span><img src="tazas.jpeg" alt="Taza Henry Wheels" onerror="cargarImg(this,'tazas')"></div>
+      <div class="cb"><h3>Taza Henry Wheels Full Color</h3><p>Arte de Toretto, Charger R/T y Supra JDM con el logo de Henry Wheels.</p><div class="cf"><span class="pr">Disponible</span><a onclick="irWA(1,'Hola, quiero pedir la Taza Henry Wheels Full Color')" class="btn br" style="padding:7px 12px">Pedir</a></div></div>
+    </div>
+    <div class="cd">
+      <div class="im"><span class="bg">DISEÑO 2</span><img src="tazas.jpeg" alt="Taza Fast & Furious" onerror="cargarImg(this,'tazas')"></div>
+      <div class="cb"><h3>Taza #1 Years of Fast &amp; Furious</h3><p>Edición conmemorativa #1 Fast &amp; Furious en acabado brillante.</p><div class="cf"><span class="pr">Disponible</span><a onclick="irWA(2,'Hola, quiero pedir la Taza #1 Fast & Furious')" class="btn br" style="padding:7px 12px">Pedir</a></div></div>
+    </div>
+    <div class="cd">
+      <div class="im"><span class="bg">A TU GUSTO</span><span>🎨 Sube otro producto (ej. producto3.jpg)</span></div>
+      <div class="cb"><h3>Taza Personalizada con tu Auto</h3><p>Envíanos tu diseño o foto favorita y armamos tu taza personalizada.</p><div class="cf"><span class="pr">Sobre pedido</span><a onclick="irWA(1,'Hola, quiero cotizar una taza personalizada')" class="btn bg-wa" style="padding:7px 12px">Cotizar</a></div></div>
+    </div>
+  </div>
+</main>
+
+<div class="chk"></div>
+<footer><strong style="color:#18dcff">🏁 HENRY WHEELS • TIENDA OFICIAL</strong> • Rápido y Furioso &amp; Coleccionables</footer>
+<a onclick="irWA(1,'Hola, vengo de la Tienda Henry Wheels')" class="wa">WhatsApp</a>
+
+<script>
+const WA1="5215547361729";
+const WA2="5215662854502";
+function irWA(n,m){const num=n===2?WA2:WA1;window.open("https://wa.me/"+num+"?text="+encodeURIComponent(m),"_blank")}
+function cargarImg(img,base){
+  const n=(img.dataset.n||0)*1;
+  const exts=[base+'.jpg',base+'.png',base+'.jpeg.jpeg'];
+  if(n<exts.length){img.dataset.n=n+1;img.src=exts[n]}else{img.style.display='none'}
+}
+const r=document.getElementById('rain');
+for(let i=0;i<16;i++){const f=document.createElement('span');f.className='flag';f.textContent='🏁';f.style.left=(i*6)+'%';f.style.animationDuration=(5+(i%4))+'s';f.style.animationDelay=(i%3)+'s';r.appendChild(f)}
+</script>
+</body>
+</html>

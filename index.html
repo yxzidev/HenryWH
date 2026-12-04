@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Henry Wheels | Rápido y Furioso</title>
+<link rel="icon" href="logo.jpeg">
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Arial,sans-serif;background:#0b0e14;color:#fff;overflow-x:hidden;background-image:linear-gradient(rgba(9,11,16,.86),rgba(9,11,16,.93)),url('fondo-garaje.jpeg'),url('fondo-garaje.jpg');background-size:cover;background-position:center;background-attachment:scroll}
+a{text-decoration:none;cursor:pointer}
+.rain{position:fixed;inset:0;pointer-events:none;z-index:99;overflow:hidden}
+.flag{position:absolute;top:-40px;font-size:18px;opacity:.45;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(105vh) rotate(360deg)}}
+.top{background:rgba(9,11,16,.96);border-bottom:3px solid #ff2e3e;padding:10px 14px;position:sticky;top:0;z-index:50}
+.chk{height:8px;background:repeating-linear-gradient(90deg,#fff 0 12px,#111 12px 24px);border-bottom:2px solid #ff7700}
+.w{max-width:1100px;margin:auto}
+.fl{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+.logo{display:flex;align-items:center;gap:8px;font-weight:900;font-size:15px;color:#fff}
+.logo img{width:38px;height:38px;border-radius:50%;border:2px solid #ff7700;object-fit:cover;flex-shrink:0}
+.logo span{color:#ff7700}
+.nav{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}
+.nav a{color:#e2e8f0;font-weight:700;font-size:11px;text-transform:uppercase;padding:4px 6px;border-radius:5px;background:rgba(255,255,255,.04)}
+.nav a:hover{color:#ff7700}
+.hero{padding:34px 14px;text-align:center;border-bottom:2px dashed #ff7700;background:rgba(9,11,16,.4)}
+.box{max-width:800px;margin:auto;background:rgba(10,13,20,.84);border:2px solid #ff7700;border-radius:16px;padding:22px 14px;box-shadow:0 0 28px rgba(255,46,62,.28);position:relative;overflow:hidden}
+.box-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.34;pointer-events:none;z-index:0}
+.box>*:not(.box-bg){position:relative;z-index:1}
+.hero-logo{width:130px;height:130px;border-radius:50%;border:3px solid #ff7700;box-shadow:0 0 20px rgba(255,46,62,.55);object-fit:cover;margin:0 auto 12px;display:block;background:#000}
+.tag{display:inline-block;background:#102a36;border:1px solid #18dcff;color:#18dcff;font-size:11px;font-weight:700;padding:4px 10px;border-radius:99px;margin-bottom:10px}
+h1{font-size:24px;margin:0 0 10px;text-transform:uppercase;line-height:1.2}
+h1 span{color:#ff7700}
+.st{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.st span{background:#0b0e14;border:1px solid #ff2e3e;color:#ffd000;font-size:10px;font-weight:700;padding:4px 8px;border-radius:5px}
+.btn{display:inline-block;padding:10px 14px;border-radius:8px;font-weight:700;font-size:12px;text-transform:uppercase;margin:4px 2px}
+.br{background:#ff2e3e;color:#fff}
+.bg-wa{background:#25d366;color:#081c0f}
+.bb{background:#0b0e14;color:#18dcff;border:2px solid #18dcff}
+.by{background:#0b0e14;color:#ffd000;border:2px solid #ffd000}
+.road{background:rgba(20,25,38,.95);border-top:2px dashed #475569;border-bottom:2px dashed #475569;padding:8px 10px;text-align:center;font-size:11px;font-weight:800;letter-spacing:1px;color:#ff7700}
+.sec{padding:32px 14px}
+.ti{text-align:center;font-size:21px;text-transform:uppercase;margin:0 0 8px}
+.ti span{color:#ff7700}
+.gr{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:16px}
+.cd{background:rgba(22,27,41,.95);border:1px solid #2e374d;border-top:4px solid #ff7700;border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.im{height:165px;background:#1b2130;display:flex;align-items:center;justify-content:center;position:relative;color:#cbd5e1;font-size:12px;padding:28px 12px 12px;text-align:center}
+.im img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.bg{position:absolute;top:8px;left:8px;background:#090b10;border:1px solid #ff7700;color:#ff7700;font-size:10px;font-weight:700;padding:3px 7px;border-radius:4px;z-index:2}
+.nos{position:absolute;bottom:8px;right:8px;background:#0b2530;border:1px solid #18dcff;color:#18dcff;font-size:10px;font-weight:800;padding:2px 7px;border-radius:4px;z-index:2}
+.cb{padding:14px;flex:1;display:flex;flex-direction:column}
+.cb h3{margin:0 0 6px;font-size:16px}
+.cb p{margin:0 0 12px;color:#d5dce8;font-size:13px}
+.cf{margin-top:auto;padding-top:10px;border-top:1px solid #2e374d;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.pr{font-size:18px;font-weight:800;color:#18dcff}
+.hu{background:rgba(22,27,41,.95);border:2px solid #ff2e3e;border-radius:14px;padding:18px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.pn{background:rgba(22,27,41,.95);border:1px solid #2e374d;border-top:4px solid #18dcff;border-radius:12px;padding:16px;min-height:120px}
+.pn h3{margin:0;color:#18dcff;font-size:15px}
+.ct{background:rgba(20,25,38,.95);border:2px solid #ff7700;border-radius:14px;padding:20px 14px;text-align:center}
+footer{background:#090b10;text-align:center;padding:18px 14px 70px;color:#cbd5e1;font-size:12px}
+.wa{position:fixed;right:12px;bottom:12px;background:#25d366;color:#081c0f;font-weight:800;padding:10px 15px;border-radius:99px;font-size:12px;z-index:100;box-shadow:0 4px 14px rgba(0,0,0,.4)}
+
+@media(min-width:768px){
+  body{background-attachment:fixed}
+  .logo{font-size:17px}
+  .logo img{width:46px;height:46px}
+  .nav a{font-size:12px;background:none;padding:0}
+  h1{font-size:28px}
+  .hero-logo{width:160px;height:160px}
+}
+</style>
+</head>
+<body>
+<div class="rain" id="rain"></div>
+<header class="top">
+  <div class="w fl">
+    <a href="#inicio" class="logo"><img src="logo.jpeg" alt="HW Logo" onerror="cargarImg(this,'logo')"><span>HENRY WHEELS</span> • RÁPIDO Y FURIOSO</a>
+    <nav class="nav">
+      <a href="#catalogo">Catálogo</a>
+      <a href="catalogo-especiales.html">Special Edition</a>
+      <a href="tienda.html">Tienda</a>
+      <a href="#encargos">Encargos</a>
+      <a href="#envios">Pagos y Envíos</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+  </div>
+</header>
+<div class="chk"></div>
+
+<section id="inicio" class="hero">
+  <div class="box">
+    <img src="fondo-garaje.jpeg" alt="" class="box-bg" onerror="cargarImg(this,'fondo-garaje')">
+    <img src="logo.jpeg" alt="HW Rápido y Furioso" class="hero-logo" onerror="cargarImg(this,'logo')">
+    <span class="tag">🇲🇽 DIECAST 1:64 • CHARGER R/T &amp; SUPRA JDM 🏁</span>
+    <h1>Garaje <span>Henry Wheels</span> Rápido y Furioso</h1>
+    <p style="color:#f1f5f9;margin:0 0 14px;font-size:14px">Autos a escala, ediciones especiales y artículos personalizados para fanáticos de la velocidad y <strong>Fast &amp; Furious</strong>.</p>
+    <div class="st">
+      <span>🔥 CHARGER R/T</span>
+      <span>🏎️ SUPRA MK4</span>
+      <span>⚡ JDM &amp; MUSCLE</span>
+      <span>☕ MERCH OFICIAL</span>
+    </div>
+    <a onclick="irWA(1,'Hola, quiero ver los Hot Wheels disponibles')" class="btn bg-wa">📱 WA 55 4736 1729</a>
+    <a onclick="irWA(2,'Hola, quiero ver los Hot Wheels disponibles')" class="btn br">📱 WA 56 6285 4502</a>
+    <a href="catalogo-especiales.html" class="btn by">🏆 Special Edition</a>
+    <a href="tienda.html" class="btn bb">🛍️ Tienda</a>
+  </div>
+</section>
+
+<div class="road">🏎️ PISTA ABIERTA • COLECCIÓN SELLADA • EDICIONES DE VITRINA 🏁</div>
+
+<section id="catalogo" class="sec w">
+  <h2 class="ti">🏁 Modelos en <span>Garaje</span> 🏁</h2>
+  <div class="gr">
+    <div class="cd">
+      <div class="im"><span class="bg">FAST &amp; FURIOUS</span><span class="nos">NOS</span><img src="auto1.jpg" alt="R34" onerror="this.remove()"><span>🏎️ Sube auto1.jpg</span></div>
+      <div class="cb"><h3>Nissan Skyline GT-R (R34)</h3><p>Escala 1:64 • Estilo JDM de saga • Blíster sellado.</p><div class="cf"><span class="pr">$180</span><a onclick="irWA(1,'Hola, me interesa el Nissan Skyline GT-R R34')" class="btn br" style="padding:7px 12px;font-size:12px">Lo quiero</a></div></div>
+    </div>
+    <div class="cd">
+      <div class="im"><span class="bg">TORETTO MUSCLE</span><span class="nos">V8</span><img src="auto2.jpg" alt="Charger" onerror="this.remove()"><span>🔥 Sube auto2.jpg</span></div>
+      <div class="cb"><h3>1970 Dodge Charger R/T</h3><p>Escala 1:64 • Clásico de Toretto • Detalles de motor.</p><div class="cf"><span class="pr">$180</span><a onclick="irWA(1,'Hola, me interesa el 1970 Dodge Charger R/T')" class="btn br" style="padding:7px 12px;font-size:12px">Lo quiero</a></div></div>
+    </div>
+    <div class="cd">
+      <div class="im"><span class="bg">JDM LEGENDS</span><span class="nos">TURBO</span><img src="auto3.jpg" alt="Supra" onerror="this.remove()"><span>⚡ Sube auto3.jpg</span></div>
+      <div class="cb"><h3>1994 Toyota Supra</h3><p>Escala 1:64 • Deportivo japonés • Tarjeta en buen estado.</p><div class="cf"><span class="pr">$160</span><a onclick="irWA(2,'Hola, me interesa el Toyota Supra')" class="btn br" style="padding:7px 12px;font-size:12px">Lo quiero</a></div></div>
+    </div>
+    <div class="cd">
+      <div class="im"><span class="bg">MAINLINE / BÁSICOS</span><span class="nos">1:64</span><img src="auto4.jpg" alt="Básicos" onerror="this.remove()"><span>🏁 Sube auto4.jpg</span></div>
+      <div class="cb"><h3>Hot Wheels Básicos</h3><p>Escala 1:64 • Modelos recientes de caja • Consulta disponibilidad.</p><div class="cf"><span class="pr">$65</span><a onclick="irWA(2,'Hola, quiero ver los Hot Wheels básicos disponibles')" class="btn br" style="padding:7px 12px;font-size:12px">Consultar</a></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="encargos" class="sec w">
+  <div class="hu">
+    <div style="max-width:620px"><h2 style="margin:0 0 6px;text-transform:uppercase;font-size:20px">🚦 ¿Buscas un modelo <span style="color:#ff2e3e">específico</span>?</h2><p style="margin:0;color:#d5dce8;font-size:13px">Envíanos el nombre o la foto del auto de Rápido y Furioso o JDM que buscas y lo conseguimos.</p></div>
+    <a onclick="irWA(1,'Hola, busco un modelo específico de Hot Wheels')" class="btn br">Encargar Modelo</a>
+  </div>
+</section>
+
+<section id="envios" class="sec w">
+  <h2 class="ti">Pagos y <span>Entregas</span></h2>
+  <div class="gr">
+    <div class="pn"><h3>💳 Métodos de Pago</h3></div>
+    <div class="pn"><h3>📦 Entregas y Envíos</h3></div>
+  </div>
+</section>
+
+<section id="contacto" class="sec w">
+  <div class="ct">
+    <h2 style="margin:0 0 8px;text-transform:uppercase;font-size:20px">🏁 Conecta con Henry Wheels 🏁</h2>
+    <p style="color:#d5dce8;margin:0 0 14px;font-size:13px">Escríbenos directamente a cualquiera de nuestras líneas de WhatsApp:</p>
+    <a onclick="irWA(1,'Hola, vengo de la página web')" class="btn bg-wa">📱 55 4736 1729</a>
+    <a onclick="irWA(2,'Hola, vengo de la página web')" class="btn br">📱 56 6285 4502</a>
+  </div>
+</section>
+
+<div class="chk"></div>
+<footer><strong style="color:#ff7700">🏁 HENRY WHEELS • RÁPIDO Y FURIOSO</strong> • Hot Wheels, Coleccionables y Tienda</footer>
+<a onclick="irWA(1,'Hola, vengo de la página web')" class="wa">WhatsApp</a>
+
+<script>
+const WA1="5215547361729";
+const WA2="5215662854502";
+function irWA(n,m){const num=n===2?WA2:WA1;window.open("https://wa.me/"+num+"?text="+encodeURIComponent(m),"_blank")}
+function cargarImg(img,base){
+  const n=(img.dataset.n||0)*1;
+  const exts=[base+'.jpg',base+'.png',base+'.jpeg.jpeg'];
+  if(n<exts.length){img.dataset.n=n+1;img.src=exts[n]}else{img.style.display='none'}
+}
+const r=document.getElementById('rain');
+for(let i=0;i<16;i++){const f=document.createElement('span');f.className='flag';f.textContent='🏁';f.style.left=(i*6)+'%';f.style.animationDuration=(5+(i%4))+'s';f.style.animationDelay=(i%3)+'s';r.appendChild(f)}
+</script>
+</body>
+</html>
